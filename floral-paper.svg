@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300">
+  <defs>
+    <path id="petal" d="M0 0 C-12 -8 -16 -24 -8 -32 C-2 -38 4 -35 8 -31 C18 -22 11 -8 0 0Z"/>
+    <g id="flower">
+      <use href="#petal"/>
+      <use href="#petal" transform="rotate(51.4)"/>
+      <use href="#petal" transform="rotate(102.8)"/>
+      <use href="#petal" transform="rotate(154.2)"/>
+      <use href="#petal" transform="rotate(205.6)"/>
+      <use href="#petal" transform="rotate(257)"/>
+      <use href="#petal" transform="rotate(308.4)"/>
+      <circle r="6"/>
+    </g>
+    <g id="sprig">
+      <path d="M16 265 Q74 179 132 121 Q178 72 251 29 M53 217 Q35 176 27 149 Q66 161 70 196 M79 180 Q94 143 117 141 Q117 168 79 180 M117 137 Q88 115 74 84 Q105 88 130 124 M150 105 Q173 79 192 77 Q184 99 150 105 M201 61 Q193 30 201 12 Q222 34 215 52"/>
+      <use href="#flower" transform="translate(132 118) scale(1.05)"/>
+      <use href="#flower" transform="translate(253 28) scale(.78)"/>
+      <use href="#flower" transform="translate(27 145) scale(.57)"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <use href="#sprig" transform="translate(1.5 2)" fill="#e6dfd2" stroke="#d9d0c1" stroke-width="1.5" opacity=".72"/>
+    <use href="#sprig" fill="#f4f0e8" stroke="#fffdf7" stroke-width="1.8" opacity=".92"/>
+  </g>
+</svg>

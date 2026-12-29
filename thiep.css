@@ -634,3 +634,80 @@ body::before {
 }
 .parent-names span { display: block; }
 .signature em { font-style: italic; }
+
+/* Paper folds and wax seal during the opening gesture. */
+.envelope-front {
+  border-radius: inherit;
+  overflow: hidden;
+  perspective: 1100px;
+}
+.envelope-front::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 50% 0 0;
+  clip-path: polygon(0 0, 50% 36%, 100% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(28deg, transparent 49.6%, #b79a6d55 50%, transparent 50.5%),
+    linear-gradient(-28deg, transparent 49.6%, #b79a6d55 50%, transparent 50.5%),
+    linear-gradient(155deg, #f8ecd5, #dfc79e);
+}
+.envelope-flap {
+  z-index: 1;
+  background: linear-gradient(160deg, #fff8e8, #e4cda6);
+  backface-visibility: hidden;
+}
+.envelope-seal {
+  z-index: 3;
+  top: 66%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 10px #71502f55;
+}
+.unsealing .envelope-seal {
+  animation: seal-release .75s .12s cubic-bezier(.36, 0, .18, 1) both;
+}
+@keyframes seal-release {
+  0%, 22% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -38%) scale(.88); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .unsealing .envelope-seal { animation: none; }
+}
+
+/* Embossed floral stationery for the closing message. */
+.thank-you-paper {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 43rem);
+  margin: 1.5rem auto 0;
+  padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1.35rem, 6vw, 4rem);
+  border-block-start: .45rem solid #988363;
+  background: #f2eee6;
+  color: #705a3e;
+}
+.thank-you-paper::before, .thank-you-paper::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(48%, 17rem);
+  aspect-ratio: 6 / 5;
+  background: url("floral-paper.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.thank-you-paper::before { top: -1.7rem; left: -2.4rem; }
+.thank-you-paper::after { bottom: -1.7rem; right: -2.4rem; transform: rotate(180deg); }
+.thank-you-copy {
+  position: relative;
+  max-width: 34rem;
+  margin: auto;
+  font: 500 clamp(.98rem, 2.5vw, 1.12rem)/1.65 "Lora", Georgia, serif;
+  text-wrap: pretty;
+}
+.thank-you-copy p { margin: 0; }
+.thank-you-copy p + p { margin-top: .35rem; }
+.thank-you-copy .thank-you-script {
+  margin-top: .9rem;
+  color: #8b6d45;
+  font: 400 clamp(2.8rem, 8vw, 4.2rem)/1.1 "Alex Brush", "Segoe Script", cursive;
+}

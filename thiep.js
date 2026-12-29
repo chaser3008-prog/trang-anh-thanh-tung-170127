@@ -61,32 +61,46 @@ openInvitation.addEventListener('click', async (event) => {
   openingInvitation = true;
 
   const card = entrance.querySelector('.entrance-card');
+  const front = card.querySelector('.envelope-front');
   const flap = card.querySelector('.envelope-flap');
+  const copy = card.querySelector('.entrance-copy');
+  const animations = [];
+  const gentle = 'cubic-bezier(.36, 0, .18, 1)';
   card.classList.add('unsealing');
-  const opening = flap.animate(
-    [{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(176deg)' }],
-    { duration: 580, easing: 'cubic-bezier(.3, .65, .28, 1)', fill: 'forwards' },
-  );
-  await opening.finished;
-  const fade = entrance.animate(
-    [{ opacity: 1 }, { opacity: 0 }],
-    { duration: 340, easing: 'ease-in-out', fill: 'forwards' },
-  );
   try {
+    // Let the wax seal and folded paper settle into view before the flap opens.
+    animations.push(front.animate(
+      [{ opacity: 0 }, { opacity: 1, offset: .17 }, { opacity: 1, offset: .7 }, { opacity: 0 }],
+      { duration: 1740, easing: 'ease-in-out', fill: 'both' },
+    ));
+    animations.push(copy.animate(
+      [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-5px)' }],
+      { duration: 440, easing: 'ease-in-out', fill: 'forwards' },
+    ));
+    const opening = flap.animate(
+      [{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(174deg)' }],
+      { delay: 180, duration: 1180, easing: gentle, fill: 'both' },
+    );
+    animations.push(opening);
+    await opening.finished;
+    const fade = entrance.animate(
+      [{ opacity: 1 }, { opacity: 0 }],
+      { duration: 620, easing: 'ease-in-out', fill: 'forwards' },
+    );
+    animations.push(fade);
     await fade.finished;
+    const reveal = introduction.animate(
+      [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 850, easing: gentle, fill: 'both' },
+    );
+    animations.push(reveal);
     if (location.hash !== '#thiep') history.pushState(null, '', '#thiep');
     window.scrollTo({ top: entrance.offsetHeight, behavior: 'instant' });
     coupleHeading.focus({ preventScroll: true });
     fade.cancel();
-    if (!motion.matches) {
-      await introduction.animate(
-        [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 610, easing: 'cubic-bezier(.22, 1, .36, 1)' },
-      ).finished;
-    }
+    await reveal.finished;
   } finally {
-    fade.cancel();
-    opening.cancel();
+    for (const animation of animations) animation.cancel();
     card.classList.remove('unsealing');
     openingInvitation = false;
   }
