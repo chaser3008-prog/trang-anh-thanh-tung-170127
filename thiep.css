@@ -511,17 +511,6 @@ main, footer { max-width: 1000px; margin-inline: auto; }
   100% { opacity: 0; transform: translateY(.45rem) scale(1.25); }
 }
 
-.music-toggle {
-  position: fixed;
-  z-index: 3;
-  inset-inline-end: 1rem;
-  inset-block-end: max(1rem, env(safe-area-inset-bottom));
-  background: var(--paper);
-  box-shadow: 0 .25rem .9rem #583d2925;
-  cursor: pointer;
-}
-.music-toggle[hidden] { display: none; }
-
 /* Fine gold rules and a script option for the front of the invitation. */
 .entrance-card {
   outline: 1px solid #fff6dfaa;

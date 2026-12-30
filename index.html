@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Shared links and reloads always begin at the invitation cover.
+  try {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  } catch {}
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted && !document.querySelector('.entrance-card.unsealing')) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  });
+</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fffcf6">
 <meta name="description" content="Thiệp mời cưới Trang Anh và Thanh Tùng, Chủ nhật ngày 17 tháng 1 năm 2027.">
@@ -10,10 +22,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="thiep.css">
+<link rel="stylesheet" href="thiep.css?v=cover-3">
 <script src="site-config.js" defer></script>
 <script src="guest-api.js" defer></script>
-<script src="thiep.js" defer></script>
+<script src="thiep.js?v=cover-3" defer></script>
 </head>
 <body>
 <section class="entrance" id="dau" aria-labelledby="bia-ten">
@@ -232,7 +244,6 @@
   <a class="button outline" href="#dau">Về bìa thiệp</a>
 </footer>
 <audio id="nhac-nen" preload="none" loop></audio>
-<button class="button outline music-toggle" type="button" hidden>Bật nhạc nền</button>
 <dialog class="viewer" aria-label="Ảnh cưới">
   <form method="dialog"><button type="submit" aria-label="Đóng ảnh">×</button></form>
   <img alt="">

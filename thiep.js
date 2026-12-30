@@ -31,33 +31,27 @@ let openingInvitation = false;
 
 const backgroundMusic = document.querySelector('#nhac-nen');
 if (window.WEDDING_CONFIG?.musicUrl) backgroundMusic.src = window.WEDDING_CONFIG.musicUrl;
-const musicToggle = document.querySelector('.music-toggle');
-
 function playWeddingMusic() {
   if (!backgroundMusic.hasAttribute('src')) return;
-  musicToggle.hidden = false;
   backgroundMusic.play().catch(() => {
-    // A new tap on the music button can retry if playback was blocked.
+    // Some browsers may block audio playback.
   });
 }
 
-backgroundMusic.addEventListener('play', () => {
-  musicToggle.textContent = 'Tạm dừng nhạc nền';
-});
-backgroundMusic.addEventListener('pause', () => {
-  musicToggle.textContent = 'Bật nhạc nền';
-});
-musicToggle.addEventListener('click', () => {
-  if (backgroundMusic.paused) playWeddingMusic();
-  else backgroundMusic.pause();
-});
-
 openInvitation.addEventListener('click', async (event) => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  playWeddingMusic();
-  if (motion.matches || !entrance.animate) return;
   event.preventDefault();
   if (openingInvitation) return;
+  playWeddingMusic();
+  const showInvitation = () => {
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    window.scrollTo({ top: entrance.offsetHeight, behavior: 'instant' });
+    coupleHeading.focus({ preventScroll: true });
+  };
+  if (motion.matches || !entrance.animate) {
+    showInvitation();
+    return;
+  }
   openingInvitation = true;
 
   const card = entrance.querySelector('.entrance-card');
@@ -94,9 +88,7 @@ openInvitation.addEventListener('click', async (event) => {
       { duration: 850, easing: gentle, fill: 'both' },
     );
     animations.push(reveal);
-    if (location.hash !== '#thiep') history.pushState(null, '', '#thiep');
-    window.scrollTo({ top: entrance.offsetHeight, behavior: 'instant' });
-    coupleHeading.focus({ preventScroll: true });
+    showInvitation();
     fade.cancel();
     await reveal.finished;
   } finally {
